@@ -11,7 +11,7 @@ In a six-person team, I worked on a policy that lets a **Unitree G1 humanoid** h
 
 **Team:** Haotong Zhang, Mohammad Shaheer, Samuel J. Chew, Shikun Ban, Vernon Luk, and Yucheng Li.
 
-**[Read the final report (PDF)]({{ '/assets/pdf/projects/humanoid-assisted-getup-report.pdf' | relative_url }})** · **[View the slides (PDF)]({{ '/assets/pdf/projects/humanoid-assisted-getup-slides.pdf' | relative_url }})**
+**[Read the final report (PDF)]({{ '/assets/pdf/projects/humanoid-assisted-getup-report.pdf' | relative_url }})**
 
 ## The problem
 
