@@ -4,10 +4,12 @@ title: Catching a Moving Target
 description: A C++ interception planner that captured a moving target on all 9 test maps, including grids with 4.26 million cells.
 img: assets/img/projects/moving-target/map4.png
 importance: 1
-category: robotics
+category: planning
 ---
 
 I implemented a robot motion planner that intercepts a moving target across obstacle-filled, variable-cost grids. The planner combines **space-time weighted A\*** with **spatial breadth-first search (BFS)**, choosing its search strategy based on the problem size. In the experiments, it **caught the target on all nine test maps**, with **eight runs completing in under one second of wall time**.
+
+**[Read the full report (PDF)]({{ '/assets/pdf/projects/moving-target-interception.pdf' | relative_url }})**
 
 ## The problem
 

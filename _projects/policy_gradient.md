@@ -3,11 +3,13 @@ layout: page
 title: Training Control Policies with Policy Gradients
 description: A PyTorch policy-gradient pipeline exploring reward-to-go, learned baselines, and advantage estimation across five control environments.
 img: assets/img/projects/policy-gradient/halfcheetah-comparison.png
-importance: 3
-category: robotics
+importance: 2
+category: reinforcement learning
 ---
 
 I implemented a **policy-gradient reinforcement-learning pipeline** for discrete and continuous control, then evaluated how return estimation, batch size, learned baselines, and **generalized advantage estimation (GAE)** affect learning. The experiments span CartPole, InvertedPendulum, LunarLander, HalfCheetah, and Hopper.
+
+**[Read the full report (PDF)]({{ '/assets/pdf/projects/policy-gradient.pdf' | relative_url }})**
 
 ## The problem
 

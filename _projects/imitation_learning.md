@@ -3,11 +3,13 @@ layout: page
 title: Learning Locomotion from Demonstrations
 description: Behavioral cloning and DAgger across five simulated robots, bringing final imitation returns to 95–100% of expert demonstration means.
 img: assets/img/projects/imitation-learning/dagger-humanoid.png
-importance: 2
-category: robotics
+importance: 1
+category: reinforcement learning
 ---
 
 I implemented an imitation-learning pipeline that trains continuous-control policies from expert demonstrations, then improves them with **DAgger (Dataset Aggregation)**. Across five simulated locomotion environments, DAgger increased final evaluation return over behavioral cloning and reached approximately **95–100% of the expert demonstration mean**.
+
+**[Read the full report (PDF)]({{ '/assets/pdf/projects/imitation-learning.pdf' | relative_url }})**
 
 ## The problem
 
