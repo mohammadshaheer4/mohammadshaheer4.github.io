@@ -19,8 +19,8 @@ Adding time to the search state makes the problem much larger: a grid with milli
 
 ## My solution
 
-- **Search for an interception along the entire target trajectory.** Weighted A* searches states of the form `(x, y, time)`, treating each future target position and its timestamp as a possible goal. A reachability heuristic uses Chebyshev distance to discard states that cannot reach any future target visit in time.
-- **Adapt search aggressiveness to terrain variation.** I set the heuristic weight from the mean and standard deviation of traversable-cell costs: `w = 1 + 4 / (1 + σ/μ)`. Uniform positive-cost terrain gives a weight of 5; greater relative variation lowers the weight toward 1, encouraging more exploration. The observed A* weights ranged from **2.263 to 5.000**.
+- **Search for an interception along the entire target trajectory.** Weighted A\* searches states of the form `(x, y, time)`, treating each future target position and its timestamp as a possible goal. A reachability heuristic uses Chebyshev distance to discard states that cannot reach any future target visit in time.
+- **Adapt search aggressiveness to terrain variation.** I set the heuristic weight from the mean and standard deviation of traversable-cell costs: `w = 1 + 4 / (1 + σ/μ)`. Uniform positive-cost terrain gives a weight of 5; greater relative variation lowers the weight toward 1, encouraging more exploration. The observed A\* weights ranged from **2.263 to 5.000**.
 - **Use a smaller search model for large maps.** When `width × height × trajectory length` reaches **200 million**, the planner switches to spatial BFS. It finds a reachable cell the target will visit later, then lets the robot wait there. Each spatial cell is visited at most once, avoiding a full search over position and time.
 - **Keep execution and search efficient.** I used 64-bit state keys, a priority queue with lazy replacement, hash-based state lookup, and a cached path deque. A Python results script checks legal moves, traversable positions, capture status, and timestamp-based path cost, then generates the trajectory plots.
 
@@ -28,17 +28,17 @@ Adding time to the search state makes the problem much larger: a grid with milli
 
 The measurements cover one Release-build run per map on Linux using GNU C++ 15.2.0. **Wall time includes startup, map parsing, planning, execution, and trajectory output**; simulated capture time is a separate measurement.
 
-| Map | Grid size     | Search      | Wall time (s) | Simulated capture time (s) | Robot moves | Path cost |
-| --- | ------------- | ----------- | ------------- | -------------------------- | ----------- | --------- |
-| 1   | 1,825 × 2,332 | BFS         | 0.660         | 5,344                      | 421         | 5,344     |
-| 2   | 1,825 × 2,332 | BFS         | 0.729         | 952                        | 952         | 4,577,351 |
-| 3   | 473 × 436     | Weighted A* | 0.049         | 241                        | 241         | 241       |
-| 4   | 473 × 436     | Weighted A* | 0.650         | 375                        | 375         | 375       |
-| 5   | 200 × 200     | Weighted A* | 0.290         | 181                        | 181         | 1,063     |
-| 6   | 200 × 200     | Weighted A* | 0.898         | 140                        | 140         | 539       |
-| 7   | 400 × 400     | Weighted A* | 0.029         | 250                        | 250         | 250       |
-| 8   | 400 × 400     | Weighted A* | 0.961         | 451                        | 451         | 451       |
-| 9   | 400 × 400     | Weighted A* | 2.356         | 379                        | 378         | 379       |
+| Map | Grid size     | Search       | Wall time (s) | Simulated capture time (s) | Robot moves | Path cost |
+| --- | ------------- | ------------ | ------------- | -------------------------- | ----------- | --------- |
+| 1   | 1,825 × 2,332 | BFS          | 0.660         | 5,344                      | 421         | 5,344     |
+| 2   | 1,825 × 2,332 | BFS          | 0.729         | 952                        | 952         | 4,577,351 |
+| 3   | 473 × 436     | Weighted A\* | 0.049         | 241                        | 241         | 241       |
+| 4   | 473 × 436     | Weighted A\* | 0.650         | 375                        | 375         | 375       |
+| 5   | 200 × 200     | Weighted A\* | 0.290         | 181                        | 181         | 1,063     |
+| 6   | 200 × 200     | Weighted A\* | 0.898         | 140                        | 140         | 539       |
+| 7   | 400 × 400     | Weighted A\* | 0.029         | 250                        | 250         | 250       |
+| 8   | 400 × 400     | Weighted A\* | 0.961         | 451                        | 451         | 451       |
+| 9   | 400 × 400     | Weighted A\* | 2.356         | 379                        | 378         | 379       |
 
 **Impact:** the planner achieved **9/9 successful captures** across grids ranging from **40,000 to 4,255,900 cells**. Both largest-map runs finished in **under 0.73 seconds** of wall time. Map 1 illustrates interception by waiting: the robot made **421 moves** before capture at simulated time **5,344 seconds**, rather than following the target's entire route.
 
